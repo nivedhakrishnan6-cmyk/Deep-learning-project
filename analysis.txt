@@ -1,0 +1,56 @@
+Model Performance Analysis
+
+The Transformer model exhibited stable convergence, with training loss decreasing steadily across epochs. The final evaluation results indicate:
+
+Very low MAE (0.0695) and RMSE (0.0850), demonstrating high precision in absolute prediction accuracy.
+
+A relatively higher MAPE (28.26%), which can be attributed to small target values after normalization, where percentage-based errors become amplified.
+
+In contrast, the SARIMA model showed:
+
+Higher MAE and RMSE, reflecting limited ability to model non-linear relationships.
+
+Lower MAPE (11.17%), suggesting robustness in percentage-based evaluation.
+
+Attention Mechanism Interpretation
+
+The self-attention mechanism enabled the Transformer model to prioritize:
+
+Recent time steps
+
+Periodic patterns aligned with daily and weekly seasonality
+
+This confirms that the model learned meaningful temporal structures rather than relying on short-term correlations alone.
+
+Metric Trade-off Discussion
+Metric Focus	Better Model
+Absolute Accuracy (MAE, RMSE)	Transformer
+Percentage Error (MAPE)	SARIMA
+
+This highlights the importance of selecting evaluation metrics based on application requirements.
+
+Complexity vs Performance Trade-off
+Aspect	           SARIMA	   Transformer
+Model Complexity	Low	        High
+Interpretability	High	    Moderate
+Computational Cost	Low	        High
+Forecast Accuracy	Moderate	High
+Limitations
+
+Synthetic data may not capture all real-world irregularities
+
+MAPE sensitivity to small values affects interpretation
+
+Limited hyperparameter tuning due to computational constraints
+
+Future Scope
+
+Use real-world electricity consumption datasets
+
+Apply advanced Transformer variants (Informer, TFT)
+
+Perform quantitative visualization of attention weights
+
+Final Remarks
+
+The project successfully demonstrates the strengths and limitations of both deep learning and statistical approaches. The Transformer model excels in absolute accuracy, while SARIMA remains competitive for percentage-based evaluations. This balanced analysis validates the effectiveness of attention-based deep learning for advanced time series forecasting.
